@@ -1,0 +1,35 @@
+# LiveKit 服务端配置
+# 生产环境部署前需要替换以下占位符：
+# - devkey / secret: 替换为强随机字符串
+# - use_external_ip: 根据网络环境调整
+# - 如需使用独立 TURN 服务器，补充 turn_servers 配置
+
+port: 7880
+
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: true
+  # 如果有固定公网 IP，可显式指定 node_ip
+  # node_ip: <your-public-ip>
+
+room:
+  auto_create: true
+  empty_timeout: 300
+  departure_timeout: 20
+  max_participants: 8
+
+keys:
+  devkey: secret
+
+# 使用独立 coturn 时，取消注释以下配置并填入对应值：
+# turn_servers:
+#   - host: <your-coturn-host>
+#     port: 3478
+#     protocol: udp
+#     username: <turn-username>
+#     credential: <turn-credential>
+
+logging:
+  level: info
